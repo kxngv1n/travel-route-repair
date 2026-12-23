@@ -162,7 +162,7 @@ Legs after repair (offline mode choice + paid queries we would make):
 
 LLM 기반 여행 일정 생성을 연구하면서 만든 모듈이다. 일정 생성 전체는 "LLM은 후보 안에서 고르기만 하고, 이동·시간·예산처럼 틀리면 안 되는 제약은 코드가 검증한다"는 구조로 설계했고, 2026년 웹·iOS·Android 서비스에 적용해 검증했다. 이 저장소는 그중 동선 부분이다.
 
-같은 연구의 다른 모듈: [geo-zone-clustering](https://github.com/kxngv1n/geo-zone-clustering) (권역 생성), 취향 벡터 스코어링, 여행 성향 테스트, LLM 일정 검증기 (순차 공개)
+같은 연구의 다른 모듈: [geo-zone-clustering](https://github.com/kxngv1n/geo-zone-clustering) (권역 생성), [taste-vector-scoring](https://github.com/kxngv1n/taste-vector-scoring) (개인화 점수), 여행 성향 테스트, LLM 일정 검증기 (순차 공개)
 
 ---
 
