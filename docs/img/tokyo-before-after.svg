@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker></defs>
+<rect width="980" height="660" fill="#f6f8fa"/>
+<clipPath id="clip30"><rect x="30" y="84" width="450" height="340" rx="12"/></clipPath>
+<rect x="30" y="84" width="450" height="340" rx="12" fill="#fff" stroke="#eaeef2"/>
+<g clip-path="url(#clip30)">
+<line x1="105" y1="84" x2="105" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="30" y1="140.66666666666666" x2="480" y2="140.66666666666666" stroke="#eaeef2" stroke-width="1"/>
+<line x1="180" y1="84" x2="180" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="30" y1="197.33333333333331" x2="480" y2="197.33333333333331" stroke="#eaeef2" stroke-width="1"/>
+<line x1="255" y1="84" x2="255" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="30" y1="254" x2="480" y2="254" stroke="#eaeef2" stroke-width="1"/>
+<line x1="330" y1="84" x2="330" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="30" y1="310.66666666666663" x2="480" y2="310.66666666666663" stroke="#eaeef2" stroke-width="1"/>
+<line x1="405" y1="84" x2="405" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="30" y1="367.3333333333333" x2="480" y2="367.3333333333333" stroke="#eaeef2" stroke-width="1"/>
+<circle cx="369.3537762298714" cy="165.53320061107627" r="224.10888703790965" fill="#8250df" fill-opacity="0.05" stroke="#8250df" stroke-dasharray="6 5" stroke-width="1.5"/>
+</g>
+<text x="44" y="106" font-size="12" fill="#8250df" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">┅ 배정 권역 아사쿠사/우에노 · 중심에서 6km</text>
+<polyline points="417.39789302205145,139.59615578557788 92.60210697794858,239.95765089064983 415.0345141215397,149.09539194778017 342.4450193195588,136.2920736421789 266.14164338824344,177.5931004344164 244.19598216898635,371.7079263578211 342.4450193195588,159.42064864582485 417.06026746491773,151.98646382324324" fill="none" stroke="#656d76" stroke-width="2" stroke-linejoin="round" stroke-dasharray="1 0" opacity="0.55"/>
+<circle cx="40" cy="446" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="40" y="450" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">1</text>
+<text x="56" y="450" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">09:30  센소지</text>
+<circle cx="417.39789302205145" cy="139.59615578557788" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="417.39789302205145" y="143.59615578557788" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">1</text>
+<circle cx="40" cy="467" r="8" fill="#fff" stroke="#cf222e" stroke-width="2"/>
+<text x="40" y="471" text-anchor="middle" font-size="10" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">2</text>
+<text x="56" y="471" font-size="12.5" fill="#cf222e" font-weight="600" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">11:00  신주쿠 소바  (식사 우회 9.1km, 제거)</text>
+<circle cx="92.60210697794858" cy="239.95765089064983" r="11" fill="#fff" stroke="#cf222e" stroke-width="2.5"/>
+<text x="92.60210697794858" y="243.95765089064983" text-anchor="middle" font-size="11" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">2</text>
+<circle cx="40" cy="488" r="8" fill="#bf8700" stroke="#bf8700" stroke-width="2"/>
+<text x="40" y="492" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">3</text>
+<text x="56" y="492" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">12:00  아사쿠사 텐동</text>
+<circle cx="432.7794977222839" cy="162.58520654362087" r="11" fill="#bf8700" stroke="#bf8700" stroke-width="2.5"/>
+<text x="432.7794977222839" y="166.58520654362087" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">3</text>
+<circle cx="40" cy="509" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="40" y="513" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">4</text>
+<text x="56" y="513" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">13:30  우에노 공원</text>
+<circle cx="342.4450193195588" cy="136.2920736421789" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="342.4450193195588" y="140.2920736421789" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">4</text>
+<circle cx="40" cy="530" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="40" y="534" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">5</text>
+<text x="56" y="534" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">15:00  도쿄돔 시티</text>
+<circle cx="266.14164338824344" cy="177.5931004344164" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="266.14164338824344" y="181.5931004344164" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">5</text>
+<circle cx="40" cy="551" r="8" fill="#fff" stroke="#cf222e" stroke-width="2"/>
+<text x="40" y="555" text-anchor="middle" font-size="10" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">6</text>
+<text x="56" y="555" font-size="12.5" fill="#cf222e" font-weight="600" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">16:30  도쿄 타워  (권역 이탈 6.5km, 제거)</text>
+<circle cx="244.19598216898635" cy="371.7079263578211" r="11" fill="#fff" stroke="#cf222e" stroke-width="2.5"/>
+<text x="244.19598216898635" y="375.7079263578211" text-anchor="middle" font-size="11" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">6</text>
+<circle cx="40" cy="572" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="40" y="576" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">7</text>
+<text x="56" y="576" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">17:30  아메요코 시장</text>
+<circle cx="342.4450193195588" cy="159.42064864582485" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="342.4450193195588" y="163.42064864582485" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">7</text>
+<circle cx="40" cy="593" r="8" fill="#fff" stroke="#cf222e" stroke-width="2"/>
+<text x="40" y="597" text-anchor="middle" font-size="10" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">8</text>
+<text x="56" y="597" font-size="12.5" fill="#cf222e" font-weight="600" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">18:30  구로몬 시장 (오사카 좌표)  (좌표 오염 404.9km, 제거)</text>
+<line x1="360" y1="398" x2="462" y2="398" stroke="#cf222e" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="360" y="390" font-size="11.5" fill="#cf222e" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">8 → 오사카 405km</text>
+<circle cx="40" cy="614" r="8" fill="#fff" stroke="#cf222e" stroke-width="2"/>
+<text x="40" y="618" text-anchor="middle" font-size="10" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">9</text>
+<text x="56" y="618" font-size="12.5" fill="#cf222e" font-weight="600" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">20:00  나카미세 거리 야경  (되돌아가기 0.1km, 제거)</text>
+<circle cx="420.36448987613386" cy="172.15486995729148" r="11" fill="#fff" stroke="#cf222e" stroke-width="2.5"/>
+<text x="420.36448987613386" y="176.15486995729148" text-anchor="middle" font-size="11" font-weight="700" fill="#cf222e" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">9</text>
+<text x="30" y="50" font-size="18" font-weight="700" fill="#1f2328" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">Before: LLM 생성 그대로</text>
+<text x="30" y="72" font-size="13" fill="#656d76" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">9곳 · 도쿄 내 이동 35.9km + 오사카 좌표 1곳</text>
+<clipPath id="clip500"><rect x="500" y="84" width="450" height="340" rx="12"/></clipPath>
+<rect x="500" y="84" width="450" height="340" rx="12" fill="#fff" stroke="#eaeef2"/>
+<g clip-path="url(#clip500)">
+<line x1="575" y1="84" x2="575" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="500" y1="140.66666666666666" x2="950" y2="140.66666666666666" stroke="#eaeef2" stroke-width="1"/>
+<line x1="650" y1="84" x2="650" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="500" y1="197.33333333333331" x2="950" y2="197.33333333333331" stroke="#eaeef2" stroke-width="1"/>
+<line x1="725" y1="84" x2="725" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="500" y1="254" x2="950" y2="254" stroke="#eaeef2" stroke-width="1"/>
+<line x1="800" y1="84" x2="800" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="500" y1="310.66666666666663" x2="950" y2="310.66666666666663" stroke="#eaeef2" stroke-width="1"/>
+<line x1="875" y1="84" x2="875" y2="424" stroke="#eaeef2" stroke-width="1"/>
+<line x1="500" y1="367.3333333333333" x2="950" y2="367.3333333333333" stroke="#eaeef2" stroke-width="1"/>
+<circle cx="839.3537762298713" cy="165.53320061107627" r="224.10888703790965" fill="#8250df" fill-opacity="0.05" stroke="#8250df" stroke-dasharray="6 5" stroke-width="1.5"/>
+</g>
+<text x="514" y="106" font-size="12" fill="#8250df" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">┅ 배정 권역 아사쿠사/우에노 · 중심에서 6km</text>
+<polyline points="887.3978930220514,139.59615578557788 885.0345141215396,149.09539194778017 812.4450193195587,136.2920736421789 736.1416433882434,177.5931004344164 812.4450193195587,159.42064864582485" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round"  opacity="0.9"/>
+<circle cx="510" cy="446" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="510" y="450" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">1</text>
+<text x="526" y="450" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">09:30  센소지</text>
+<circle cx="887.3978930220514" cy="139.59615578557788" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="887.3978930220514" y="143.59615578557788" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">1</text>
+<circle cx="510" cy="467" r="8" fill="#bf8700" stroke="#bf8700" stroke-width="2"/>
+<text x="510" y="471" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">2</text>
+<text x="526" y="471" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">12:00  아사쿠사 텐동</text>
+<circle cx="902.7794977222838" cy="162.58520654362087" r="11" fill="#bf8700" stroke="#bf8700" stroke-width="2.5"/>
+<text x="902.7794977222838" y="166.58520654362087" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">2</text>
+<circle cx="510" cy="488" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="510" y="492" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">3</text>
+<text x="526" y="492" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">13:30  우에노 공원</text>
+<circle cx="812.4450193195587" cy="136.2920736421789" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="812.4450193195587" y="140.2920736421789" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">3</text>
+<circle cx="510" cy="509" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="510" y="513" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">4</text>
+<text x="526" y="513" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">15:00  도쿄돔 시티</text>
+<circle cx="736.1416433882434" cy="177.5931004344164" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="736.1416433882434" y="181.5931004344164" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">4</text>
+<circle cx="510" cy="530" r="8" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<text x="510" y="534" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">5</text>
+<text x="526" y="534" font-size="12.5" fill="#1f2328"  font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">17:30  아메요코 시장</text>
+<circle cx="812.4450193195587" cy="159.42064864582485" r="11" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+<text x="812.4450193195587" y="163.42064864582485" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">5</text>
+<text x="500" y="50" font-size="18" font-weight="700" fill="#1f2328" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">After: repairDay()</text>
+<text x="500" y="72" font-size="13" fill="#656d76" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">5곳 · 이동 6.7km · 규칙 위반 0건 · 4곳 제거(사유 기록)</text>
+<text x="490" y="646" text-anchor="middle" font-size="12" fill="#656d76" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">● 일반  ● 식사  ○ 제거됨(사유·거리)  ┅ 배정 권역 허용 반경 · 좌표는 실제 장소 기준</text>
+</svg>
