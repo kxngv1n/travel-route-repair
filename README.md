@@ -2,83 +2,145 @@
 
 # travel-route-repair
 
-LLM이 만든 여행 일정에서 동선 오류를 찾아 고치는 규칙 기반 후처리
+**LLM이 생성한 여행 일정에서 동선 제약 위반을 탐지하고 보정하는 규칙 기반 후처리 모듈**
 
 [![CI](https://github.com/kxngv1n/travel-route-repair/actions/workflows/ci.yml/badge.svg)](https://github.com/kxngv1n/travel-route-repair/actions/workflows/ci.yml)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.18-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
+![Runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>
 
-<p align="center"><img src="docs/img/tokyo-before-after.svg" alt="도쿄 하루 일정, 수리 전후" width="100%"></p>
+<p align="center"><img src="docs/img/tokyo-before-after.svg" alt="도쿄 하루 일정의 보정 전후 비교" width="100%"></p>
+<p align="center"><sub>[그림 1] 도쿄 하루 일정의 보정 전후. 장소 9곳 중 제약을 위반한 4곳이 제거되고, 도쿄 내 이동 거리는 35.9km에서 6.7km로 줄었다.</sub></p>
 
-## Summary
+## 초록
 
-LLM은 여행지에서 갈 만한 곳은 잘 고르지만 거리 감각이 약하다. "하루는 한 권역에서", "왔던 곳으로 다시 가지 말 것"을 프롬프트에 써도 일정 몇 개마다 한 번꼴로 도시 반대편 점심, 다른 도시 좌표, A→B→A 왕복이 섞여 나왔다.
+대규모 언어 모델(LLM)은 여행지 후보를 제안하는 데 유용하지만, 장소 간 거리와 방문 순서에 관한 제약은 일관되게 지키지 못한다. 하루 일정을 한 권역으로 제한하도록 프롬프트에 명시해도 권역 이탈, 식사 장소로의 장거리 우회, 좌표 오류, 되돌아가기가 반복해서 나타났다.
 
-이 저장소는 그런 오류를 코드로 처리한다. 좌표를 붙인 직후, 유료 경로 API를 부르기 전에 `repairDay()`가 다섯 가지 규칙으로 문제 장소를 빼고 그 이유를 기록한다. 검사기 `validateDay()`는 같은 기준값으로 남은 위반을 보고한다.
+이 저장소는 좌표 보강 직후, 유료 경로 API를 호출하기 전에 실행하는 결정론적 보정 모듈을 제공한다. `repairDay()`는 다섯 가지 규칙으로 위반 장소를 제거하면서 사유와 거리를 기록하고, `validateDay()`는 같은 임계값으로 남은 위반을 보고한다. 결함을 주입한 합성 일정 20,000건에서 결함 유형별 재현율은 98.4–100%, 정상 장소의 오제거율은 0.3%였다. 2026년 실서비스에 적용한 뒤에는 반복 검증에서 과이동과 되돌아가기 위반이 0건으로 줄었고, 경로 API 호출은 약 26% 감소했다.
 
-실서비스에 적용했을 때 과이동·되돌아가기 위반은 매번 나오던 상태에서 0건이 됐고, 도쿄 4박 5일 일정을 10번 다시 만들어 10번 모두 품질 기준을 통과했다. 경로 API 호출은 약 26% 줄었다. 결함을 일부러 심은 합성 일정 2만 개에서는 결함을 98.4–100% 찾아냈고, 정상 장소를 잘못 뺀 비율은 0.3%였다.
+<details>
+<summary><b>Abstract (English)</b></summary>
 
-## 결과
+Large language models propose plausible places for a trip but do not reliably respect distance and ordering constraints. This repository provides a deterministic post-processing module that runs after geocoding and before any paid routing call. `repairDay()` removes stops that violate five geographic rules and records the reason and distance of each removal; `validateDay()` reports the remaining violations with the same thresholds. On 20,000 synthetic itineraries with injected defects, recall by defect type was 98.4–100%, and 0.3% of valid stops were removed by mistake. After deployment in a live service in 2026, long-leg and backtracking violations fell to zero in repeated quality checks, and routing API calls decreased by about 26%.
 
-### 실서비스 적용 (2026)
+</details>
 
-엔진 전체를 10개 품질 기준으로 반복 검증했다. 이 모듈이 맡은 항목(과이동, 되돌아가기)은 적용 전에는 매 회차 실패했고 적용 후 0건이었다. 도쿄 4박 5일 반복 생성은 10회 중 10회 통과했다.
+### 주요 결과
 
-비용 쪽에서는 세 가지를 바꿨다. 900m 미만 구간은 API 대신 로컬 추정을 써서 Routes 호출을 약 26% 줄였다(저장된 일정 666구간 기준). 일본·중국처럼 대중교통 응답이 오지 않는 지역은 아예 묻지 않게 했다. 도보·차량 조회는 필요한 필드만 요청해 단가를 절반으로 낮췄다. 자세한 근거는 [0006](docs/decisions/0006-ask-before-you-pay.md)에 있다.
+| 지표 | 결과 | 측정 조건 |
+|---|---:|---|
+| 결함 재현율 | 98.4–100% | 합성 일정 20,000건, 결함 4종 |
+| 정상 장소 오제거율 | 0.3% | 119,893곳 중 342곳 |
+| 검증기가 보고한 위반 | 36,421 → 5건 | 같은 실험의 보정 전후 |
+| 경로 API 호출 | 약 26% 감소 | 실서비스에 저장된 일정 666구간 |
+| 품질 기준 반복 검증 | 10회 중 10회 통과 | 실서비스, 도쿄 4박 5일 일정 |
 
-서비스는 웹, iOS, Android로 출시했고 3주 동안 가입 90명, 생성 일정 906건이 쌓였다.
+## 1. 배경과 문제 정의
 
-### 합성 스트레스 테스트 (`npm run bench`)
+LLM 에이전트의 계획 능력을 평가한 TravelPlanner 벤치마크에서는 GPT-4의 성공률도 0.6%에 그쳤다 [1]. 실서비스에서도 같은 문제가 나타났다. 거리 규칙을 프롬프트에 적어도 일정 몇 개마다 한 번꼴로 위반이 발생했고, 같은 입력에서도 결과가 달라졌다. 이에 장소 선택은 LLM에 맡기고, 어겨서는 안 되는 지리적 제약은 코드로 강제하도록 역할을 나누었다([결정 기록 0001](docs/decisions/0001-code-enforces-llm-chooses.md)).
 
-실제 권역 16곳(4개 도시)에서 정상 일정을 만들고, 일정마다 알려진 결함 하나를 심은 뒤 고쳐지는지 쟀다.
+입력은 방문 순서대로 나열된 하루 일정이며, 각 장소는 좌표와 범주(식사 또는 비식사)를 가진다. 거리는 모두 하버사인 거리로 계산한다.
 
-| 결함 유형 | 심은 수 | 찾은 수 | 탐지율 |
-|---|---:|---:|---:|
-| 권역 이탈 `zone-miss` | 4,998 | 4,998 | 100.0% |
-| 식사 우회 `meal-detour` | 5,055 | 5,052 | 99.9% |
-| 좌표 오염 `meal-poisoned` | 5,005 | 5,005 | 100.0% |
-| 되돌아가기 `backtrack` | 4,942 | 4,862 | 98.4% |
+| 기호 | 정의 |
+|---|---|
+| $a$ | 기준점. 직전까지 유지된 마지막 비식사 장소의 좌표 |
+| $r$ | 배정 권역의 반경(km). 소속 장소까지 거리의 80번째 백분위수 |
+| $m$ | 권역 이름에 포함된 지역 수. "강남/잠실"이면 2 |
+| $D$ | 하루 이동 범위의 상한. 도보 도시 8km, 차량 중심 지역 25km |
+| $\tau$ | 권역 중심에서의 허용 반경(km) |
 
-정상 장소 119,893곳 중 342곳(0.3%)이 잘못 빠졌다. 검사기 위반은 36,421건에서 5건으로 줄었고, 일정 하나를 처리하는 데 약 3µs가 걸렸다. 되돌아가기를 놓친 1.6%는 "떠났던 지점"이 다른 규칙에 먼저 걸려 빠지면서 되돌아가기 자체가 성립하지 않은 경우다.
+```math
+\tau = \min\bigl(2r + 2 + 2.5\,(m-1),\; 0.75\,D\bigr)
+```
 
-## 동작 방식
+목표는 제약을 위반한 장소를 제거하면서 정상 장소는 가능한 한 유지하는 것이다. 일정을 앞에서부터 한 번 처리하는 탐욕적 방법이므로 제거 수의 최소성은 보장하지 않는다.
+
+## 2. 방법
+
+### 2.1 처리 흐름
 
 ```mermaid
 flowchart LR
-  A[LLM 생성] --> B[좌표 보강]
-  B --> C["repairDay()"]
-  C --> D[빈자리 채우기]
+  A["LLM<br/>일정 생성"] --> B["좌표 보강"]
+  B --> C["repairDay()<br/>위반 장소 제거"]
+  C --> D["빈 시간 보충"]
   D --> C
-  D --> E["validateDay()"]
-  E --> F["planQueries()"]
+  D --> E["validateDay()<br/>잔여 위반 검사"]
+  E --> F["planQueries()<br/>경로 조회 계획"]
 ```
 
-규칙은 일정을 앞에서부터 한 번 훑으며 적용한다. 거리를 잴 기준점은 마지막으로 남긴 식사 외 장소다.
+보정은 유료 경로 API보다 먼저 실행하므로 제거될 장소에는 호출 비용이 들지 않는다. 빈 시간을 보충하는 단계는 이 저장소의 범위에 포함되지 않는다.
 
-| 순서 | 규칙 | 조건 (도보 도시 / 차량 위주 지역) | 설계 기록 |
-|---|---|---|---|
-| 1 | `zone-miss` | 식사 외 장소가 배정 권역의 허용 반경 밖 | [0002](docs/decisions/0002-one-source-of-truth.md), [0004](docs/decisions/0004-safety-valves.md) |
-| 2 | `meal-poisoned` | 식사 장소가 경로에서 100km 넘게 떨어짐 (좌표 오류) | [0003](docs/decisions/0003-meals-are-stops-not-moves.md) |
-| 3 | `meal-detour` | 식사 장소가 경로에서 5km / 15km 넘게 벗어남 | [0003](docs/decisions/0003-meals-are-stops-not-moves.md) |
-| 4 | `long-leg` | 식사 외 이동 한 번이 8km / 25km 초과 | [0001](docs/decisions/0001-code-enforces-llm-chooses.md) |
-| 5 | `backtrack` | 3km 넘게 벗어났던 지점의 1.2km 안으로 돌아옴 | [0001](docs/decisions/0001-code-enforces-llm-chooses.md) |
+### 2.2 보정 규칙
 
-검사기는 세 가지를 본다. 혼자 멀리 떨어진 장소(`isolated`), 사슬처럼 길게 퍼진 하루(`day-too-wide`), 배정 권역 밖 장소(`zone-miss`). 세 검사가 필요한 이유는 [0005](docs/decisions/0005-measure-the-day-size.md)에 적었다.
+규칙은 아래 순서로 적용하며, 제거할 때마다 사유와 거리를 `dropped`에 기록한다.
 
-## 실행
+| 순서 | 규칙 | 대상 | 제거 조건 | 도보 도시 | 차량 중심 지역 | 결정 기록 |
+|:-:|---|---|---|---:|---:|:-:|
+| 1 | `zone-miss` | 비식사 | 권역 중심까지의 거리가 $\tau$ 초과 | 최대 6km | 최대 18.75km | [0002](docs/decisions/0002-one-source-of-truth.md), [0004](docs/decisions/0004-safety-valves.md) |
+| 2 | `meal-poisoned` | 식사 | 기준점에서의 거리 초과(좌표 오류로 판정) | 100km | 100km | [0003](docs/decisions/0003-meals-are-stops-not-moves.md) |
+| 3 | `meal-detour` | 식사 | 기준점에서의 거리 초과 | 5km | 15km | [0003](docs/decisions/0003-meals-are-stops-not-moves.md) |
+| 4 | `long-leg` | 비식사 | 기준점에서의 이동 거리 초과 | 8km | 25km | [0001](docs/decisions/0001-code-enforces-llm-chooses.md) |
+| 5 | `backtrack` | 비식사 | 3km 넘게 벗어난 뒤 이전 장소의 1.2km 이내로 복귀 | 동일 | 동일 | [0001](docs/decisions/0001-code-enforces-llm-chooses.md) |
 
-Node 22.18 이상은 TypeScript를 그대로 실행한다. 런타임 의존성은 없다.
+권역 이탈 규칙에는 두 가지 예외를 둔다. 비식사 장소의 과반이 권역 밖이면 권역 배정이 잘못되었을 가능성이 크고, 권역의 후보 장소가 20곳 미만이면 제거한 자리를 다시 채우기 어렵다. 두 경우에는 장소를 제거하지 않고 검증기의 보고만 남긴다.
+
+### 2.3 검증 항목
+
+| 항목 | 위반 기준 | 탐지하는 형태 |
+|---|---|---|
+| `isolated` | 가장 가까운 다른 장소까지 12km 초과 | 홀로 떨어진 장소 |
+| `day-too-wide` | 가장 먼 두 장소의 거리가 8km(차량 중심 지역 25km) 초과 | 짧은 이동이 이어져 넓게 퍼진 하루 |
+| `zone-miss` | 권역 중심까지의 거리가 $\tau$ 초과 | 배정 권역 밖의 장소 |
+
+세 항목은 서로 다른 형태의 위반을 탐지한다. 근거는 [0005](docs/decisions/0005-measure-the-day-size.md)에 정리했다.
+
+### 2.4 경로 API 호출 계획
+
+`planQueries()`는 구간마다 유료 조회가 필요한지 판정하고, `chooseMode()`는 화면에 표시할 이동수단을 결정한다. 두 함수는 네트워크 호출과 분리된 순수 함수이므로 비용 관련 로직을 API 키 없이 테스트할 수 있다([0006](docs/decisions/0006-ask-before-you-pay.md)).
+
+## 3. 평가
+
+### 3.1 결함 주입 실험
+
+서울, 부산, 도쿄, 오사카의 권역 16곳에서 정상 일정 20,000건을 생성했다. 일정 하나는 비식사 장소 4–6곳과 식사 1곳으로 구성하고, 비식사 장소는 최근접 이웃 순서로 정렬했다. 각 일정에 네 유형 중 하나의 결함을 무작위로 주입한 뒤 보정 결과를 측정했다(난수 시드 42, `npm run bench`).
+
+| 결함 유형 | 주입 | 탐지 | 재현율 |
+|---|---:|---:|---:|
+| 권역 이탈 `zone-miss` | 4,998 | 4,998 | 100.0% |
+| 식사 우회 `meal-detour` | 5,055 | 5,052 | 99.9% |
+| 좌표 오류 `meal-poisoned` | 5,005 | 5,005 | 100.0% |
+| 되돌아가기 `backtrack` | 4,942 | 4,862 | 98.4% |
+
+정상 장소 119,893곳 중 342곳(0.3%)이 잘못 제거되었고, 그중 336곳은 되돌아가기 규칙에서 발생했다. 탐지하지 못한 되돌아가기 80건은 모두 이탈 지점이 먼저 제거되어(권역 이탈 69건, 되돌아가기 11건) 되돌아가기 조건이 성립하지 않은 경우다.
+
+주입한 결함은 임계값을 넘도록 생성했다. 따라서 이 실험은 규칙이 명세대로 동작하는지를 확인하는 검증이며, 실제 일정에 대한 탐지 성능의 추정치로 해석해서는 안 된다.
+
+### 3.2 실서비스 적용 (2026)
+
+웹, iOS, Android로 출시한 여행 일정 서비스에 적용하고, 일정 생성 엔진 전체를 10개 품질 기준으로 반복 검증했다. 이 모듈이 담당하는 과이동과 되돌아가기 항목은 적용 전 매 회차 기준을 통과하지 못했으나, 적용 후 위반이 0건이었다. 도쿄 4박 5일 일정을 10회 반복 생성했을 때 10회 모두 기준을 통과했다. 서비스에는 출시 후 3주 동안 90명이 가입했고 일정 906건이 생성되었다.
+
+### 3.3 경로 API 비용
+
+| 조치 | 근거 | 효과 |
+|---|---|---|
+| 900m 미만 구간은 로컬 추정치 사용 | 저장된 일정 666구간 중 29.6%가 900m 미만 | 호출 약 26% 감소 |
+| 대중교통 조회를 국가별로 제한 | 일본 4km 이상 1,161구간 중 유효 응답 0건, 중국 380구간 중 2건 | 결과 변화 없이 무효 호출 제거 |
+| 필요한 필드만 요청 | 도보·차량 조회에는 소요 시간과 거리만 필요 | 해당 호출 단가를 1,000건당 10달러에서 5달러로 절감 |
+
+## 4. 사용 방법
+
+Node.js 22.18 이상이 필요하며 런타임 의존성은 없다.
 
 ```bash
 git clone https://github.com/kxngv1n/travel-route-repair && cd travel-route-repair
-npm install        # 개발용 typescript, @types/node
-npm test           # 테스트 30개
-npm run demo       # 위 그림의 도쿄 일정을 수리하고 구간별 API 계획 출력
-npm run bench      # 합성 일정 2만 개 스트레스 테스트
+npm install        # 개발 의존성: typescript, @types/node
+npm test           # 단위 테스트 30개
+npm run demo       # 그림 1의 일정을 보정하고 구간별 조회 계획을 출력
+npm run bench      # 3.1절의 결함 주입 실험 재현
 ```
 
 ```ts
@@ -88,7 +150,7 @@ const { day, dropped } = repairDay(llmDay, { destination: "도쿄" });
 // dropped: [{ name: "신주쿠 소바", reason: "meal-detour", km: 9.1 }, ...]
 
 validateDay(day, { destination: "도쿄" });   // []
-planDayLegs(day, "도쿄");                    // 구간마다 조회할 API와 표시할 이동수단
+planDayLegs(day, "도쿄");                    // 구간별 조회 대상 API와 표시할 이동수단
 ```
 
 <details>
@@ -118,52 +180,36 @@ Legs after repair (offline mode choice + paid queries we would make):
   도쿄돔 시티 → 아메요코 시장             2098 m  transit  17 min  API calls: 1
   total paid calls: 3 (naive: 8)
 ```
+
 </details>
 
-## 설계 기록
+## 5. 한계와 향후 과제
 
-| # | 결정 |
-|---|---|
-| [0001](docs/decisions/0001-code-enforces-llm-chooses.md) | 장소 선택은 LLM이 하고, 거리 규칙은 코드가 지킨다 |
-| [0002](docs/decisions/0002-one-source-of-truth.md) | 수리와 검사는 같은 기준값을 쓴다 |
-| [0003](docs/decisions/0003-meals-are-stops-not-moves.md) | 식사 장소는 다음 거리 계산의 기준점이 되지 않는다 |
-| [0004](docs/decisions/0004-safety-valves.md) | 고치면 더 나빠지는 두 경우에는 손대지 않는다 |
-| [0005](docs/decisions/0005-measure-the-day-size.md) | 하루가 차지하는 넓이를 따로 잰다 |
-| [0006](docs/decisions/0006-ask-before-you-pay.md) | 경로 API는 필요한 구간에만 부른다 |
+- **재정렬 미지원.** 현재는 위반 장소를 제거하기만 한다. 순서만 잘못된 A→B→A 형태는 2-opt [2]와 같은 순서 교환으로 장소를 유지한 채 해결할 수 있으므로, 제거 전에 재정렬을 시도하도록 확장할 계획이다.
+- **직선거리 사용.** 하천이나 철도로 단절된 지역에서는 실제 이동 거리가 더 길다. 경로 API에서 받은 소요 시간을 규칙에 반영하면 판정 정확도를 높일 수 있다.
+- **고정 임계값.** 임계값은 운영 데이터를 참고해 수동으로 정했고 모든 도시에 동일하게 적용한다. 도시별 이동 거리 분포에서 추정하는 방식으로 확장할 수 있다.
+- **시간 제약 제외.** 영업시간과 식사 시간대는 다루지 않는다.
 
-## 코드 리뷰 노트
+## 6. 문서
 
-[legacy/](legacy)의 원본 코드를 독립 모듈로 옮기면서 바꾼 점이다.
+| 설계 결정 기록 | 내용 |
+|:-:|---|
+| [0001](docs/decisions/0001-code-enforces-llm-chooses.md) | 장소 선택은 LLM이, 거리 제약은 코드가 담당한다 |
+| [0002](docs/decisions/0002-one-source-of-truth.md) | 보정과 검증은 같은 임계값을 사용한다 |
+| [0003](docs/decisions/0003-meals-are-stops-not-moves.md) | 식사 장소는 거리 계산의 기준점에서 제외한다 |
+| [0004](docs/decisions/0004-safety-valves.md) | 제거가 더 큰 손실을 만드는 두 경우에는 보정하지 않는다 |
+| [0005](docs/decisions/0005-measure-the-day-size.md) | 하루 이동 범위를 별도 항목으로 검사한다 |
+| [0006](docs/decisions/0006-ask-before-you-pay.md) | 경로 API는 필요한 구간에만 호출한다 |
 
-| 원래 코드 | 이 저장소 | 이유 |
-|---|---|---|
-| 입력 객체를 직접 수정 | 복사본을 돌려주는 순수 함수 (테스트로 확인) | 호출 순서에 따라 결과가 달라지는 문제를 막으려고 |
-| 제거 이유를 문자열로 반환 | `DropReason` 타입과 거리값 | 이유별로 다시 채우거나 집계할 때 문자열을 파싱하지 않게 |
-| 권역표를 전역에서 import | `zones` 옵션으로 주입 | 다른 도시나 테스트용 데이터로 바꿔 끼울 수 있게 |
-| 수리기와 검사기가 광역지 판정을 각자 함 | `isSpread()` 하나로 통일 | 두 곳의 기준이 어긋나지 않게 |
-| 이동수단 결정과 네트워크 호출이 한 함수 | `planQueries` / `chooseMode`로 분리 | 비용 로직을 API 키 없이 테스트하려고 |
-| Deno 전용 | Node 22+, 의존성 없음, `tsc --strict` 통과 | `npm test` 한 줄로 누구나 확인할 수 있게 |
+원본은 2026년 6–8월에 비공개 코드베이스에서 작성했다. 이 저장소는 해당 기능을 독립 모듈로 재구성하고 테스트, 실험, 문서를 추가한 것이며, 재구성 과정에는 AI 코딩 도구(Claude Code)를 함께 사용했다. 단계별 이력과 원본 대비 변경 사항은 [개발 이력](docs/HISTORY.md)에 정리했다.
 
-## 한계와 다음 단계
+**관련 저장소** · [geo-zone-clustering](https://github.com/kxngv1n/geo-zone-clustering) (권역 생성) · [taste-vector-scoring](https://github.com/kxngv1n/taste-vector-scoring) (후보 선별) · [mtti-travel-type](https://github.com/kxngv1n/mtti-travel-type) (여행 성향 검사)
 
-지금은 문제 장소를 빼기만 하고, 빈자리는 다음 단계가 후보 목록에서 채운다. 순서만 잘못된 A→B→A는 빼지 않고 순서를 바꿔도 풀리므로, 빼기 전에 2-opt 재정렬을 먼저 시도하는 것이 다음 작업이다.
+## 참고문헌
 
-거리는 직선거리로 잰다. 강이나 철도로 끊긴 곳은 실제 이동이 더 길기 때문에, 경로 API에서 받은 실제 소요 시간을 규칙에 다시 넣으면 판정이 정확해진다.
-
-8km, 5km, 1.2km 같은 기준값은 사람이 정했다. 운영 데이터로 조정했지만 모든 도시에 같은 값을 쓴다. 도시별 이동 분포에서 기준값을 학습하는 쪽으로 확장할 수 있다.
-
-영업시간이나 식사 시간대 같은 시간 제약은 이 모듈이 다루지 않는다.
-
-## 개발 기록
-
-원래 코드는 2026년 6–8월에 직접 작성했다. 이 모듈과 관련된 원본 커밋 27개는 [docs/HISTORY.md](docs/HISTORY.md)에 날짜와 당시 메시지 그대로 옮겼고, 원본 소스(validator.ts, routes.ts, cityCoords.ts)는 [legacy/](legacy)에 수정 없이 두었다. 이 저장소는 그 코드를 독립 모듈로 옮기면서 순수 함수로 바꾸고 테스트, 실험, 문서를 붙인 것이다. 정리 과정에는 AI 코딩 도구(Claude Code)를 함께 썼다.
-
-## 배경
-
-LLM 기반 여행 일정 생성을 연구하면서 만든 모듈이다. 일정 생성 전체는 "LLM은 후보 안에서 고르기만 하고, 이동·시간·예산처럼 틀리면 안 되는 제약은 코드가 검증한다"는 구조로 설계했고, 2026년 웹·iOS·Android 서비스에 적용해 검증했다. 이 저장소는 그중 동선 부분이다.
-
-같은 연구의 다른 모듈: [geo-zone-clustering](https://github.com/kxngv1n/geo-zone-clustering) (권역 생성), [taste-vector-scoring](https://github.com/kxngv1n/taste-vector-scoring) (개인화 점수), 여행 성향 테스트, LLM 일정 검증기 (순차 공개)
+1. J. Xie, K. Zhang, J. Chen, T. Zhu, R. Lou, Y. Tian, Y. Xiao, and Y. Su, "TravelPlanner: A Benchmark for Real-World Planning with Language Agents," in *Proc. 41st International Conference on Machine Learning*, PMLR 235, pp. 54590–54613, 2024.
+2. G. A. Croes, "A Method for Solving Traveling-Salesman Problems," *Operations Research*, vol. 6, no. 6, pp. 791–812, 1958.
 
 ---
 
-<sub>MIT License · © 2026 Kangbin Kim (김강빈) · 인하대학교 산업경영공학과</sub>
+<sub>MIT License · © 2026 김강빈 (Kangbin Kim) · 인하대학교 산업경영공학과</sub>
