@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "이 소프트웨어를 사용하는 경우 아래 정보로 인용해 주세요."
+type: software
+title: "travel-route-repair: LLM이 생성한 여행 일정의 동선 제약 위반을 탐지하고 보정하는 규칙 기반 후처리 모듈"
+authors:
+  - family-names: Kim
+    given-names: Kangbin
+    alias: kxngv1n
+    affiliation: "Department of Industrial Engineering, Inha University"
+version: 1.0.0
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/kxngv1n/travel-route-repair"
+keywords:
+  - route repair
+  - constraint validation
+  - itinerary planning
+  - large language model
+  - geospatial
