@@ -1,0 +1,22 @@
+{
+  "name": "travel-route-repair",
+  "version": "1.0.0",
+  "description": "Deterministic route repair for LLM-generated travel itineraries — zone, detour, long-leg and backtrack rules with typed reasons, plus a cost-aware travel-mode planner.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kangbin Kim (https://github.com/kxngv1n)",
+  "engines": { "node": ">=22.18" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "demo": "node examples/demo.ts",
+    "bench": "node scripts/bench.ts 20000 42",
+    "figure": "node scripts/render-map.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": ["itinerary", "route", "geospatial", "llm", "travel", "haversine", "validation"]
+}
